@@ -6,44 +6,54 @@ A PHP client for interacting with the E-Klaim API for BPJS Kesehatan claims. Com
 
 ```
 .
-├── index.php              # Main UI with sidebar navigation
 ├── .env                   # Environment configuration (API keys, URLs)
 ├── .env.example          # Template file
 ├── .gitignore            # Git ignore rules
 ├── README.md             # This file
 ├── config/
 │   └── config.php        # Configuration loader with loadEnv()
+├── docs/
+│   ├── Manual Web Service 5.10.7.pdf  # Full technical manual
+│   └── Manual Web Service 5.10.7.txt  # Text version of manual
 ├── helpers/
 │   └── encryption_helper.php  # AES-256-CBC encryption/decryption
-└── modules/
-    ├── ModuleInterface.php    # Interface with validate() and getRequestData()
-    ├── ModuleFactory.php      # Factory for creating modules
-    ├── NewClaim.php           # Module: new_claim
-    ├── UpdatePatient.php      # Module: update_patient
-    ├── DeletePatient.php      # Module: delete_patient
-    ├── SetClaimData.php       # Module: set_claim_data
-    ├── SetDiagnosa.php        # Module: idrg_diagnosa_set
-    ├── GetDiagnosa.php        # Module: idrg_diagnosa_get
-    ├── SetProcedure.php       # Module: idrg_procedure_set
-    ├── GetProcedure.php       # Module: inacbg_procedure_get
-    ├── ClaimPrint.php         # Module: claim_print
-    ├── GetClaimData.php       # Module: get_claim_data
-    ├── DeleteClaim.php        # Module: delete_claim
-    ├── ClaimFinal.php         # Module: claim_final
-    ├── GenerateClaimNumber.php # Module: generate_claim_number
-    ├── SendClaim.php          # Module: send_claim
-    ├── SendClaimIndividual.php # Module: send_claim_individual
-    ├── GetClaimStatus.php     # Module: get_claim_status
-    ├── GrouperIdrgStage1.php  # Module: grouper_idrg_stage1
-    ├── GrouperIdrgStage2.php  # Module: grouper_idrg_stage2
-    ├── GrouperInacbgStage1.php # Module: grouper_inacbg_stage1
-    ├── GrouperInacbgStage2.php # Module: grouper_inacbg_stage2
-    ├── IdrgGrouperFinal.php   # Module: idrg_grouper_final
-    ├── InacbgGrouperFinal.php # Module: inacbg_grouper_final
-    ├── SearchDiagnosisInagrouper.php # Module: search_diagnosis_inagrouper
-    ├── SearchProceduresInagrouper.php # Module: search_procedures_inagrouper
-    ├── SearchDiagnosis.php    # Module: search_diagnosis
-    └── SearchProcedures.php   # Module: search_procedures
+├── modules/
+│   ├── ModuleInterface.php    # Interface with validate() and getRequestData()
+│   ├── ModuleFactory.php      # Factory for creating modules
+│   ├── NewClaim.php           # Module: new_claim
+│   ├── UpdatePatient.php      # Module: update_patient
+│   ├── DeletePatient.php      # Module: delete_patient
+│   ├── SetClaimData.php       # Module: set_claim_data
+│   ├── SetDiagnosa.php        # Module: idrg_diagnosa_set
+│   ├── GetDiagnosa.php        # Module: idrg_diagnosa_get
+│   ├── SetProcedure.php       # Module: idrg_procedure_set
+│   ├── GetProcedure.php       # Module: inacbg_procedure_get
+│   ├── ClaimPrint.php         # Module: claim_print
+│   ├── GetClaimData.php       # Module: get_claim_data
+│   ├── DeleteClaim.php        # Module: delete_claim
+│   ├── ClaimFinal.php         # Module: claim_final
+│   ├── GenerateClaimNumber.php # Module: generate_claim_number
+│   ├── SendClaim.php          # Module: send_claim
+│   ├── SendClaimIndividual.php # Module: send_claim_individual
+│   ├── GetClaimStatus.php     # Module: get_claim_status
+│   ├── GrouperIdrgStage1.php  # Module: grouper_idrg_stage1
+│   ├── GrouperIdrgStage2.php  # Module: grouper_idrg_stage2
+│   ├── GrouperInacbgStage1.php # Module: grouper_inacbg_stage1
+│   ├── GrouperInacbgStage2.php # Module: grouper_inacbg_stage2
+│   ├── IdrgGrouperFinal.php   # Module: idrg_grouper_final
+│   ├── InacbgGrouperFinal.php # Module: inacbg_grouper_final
+│   ├── SearchDiagnosisInagrouper.php # Module: search_diagnosis_inagrouper
+│   ├── SearchProceduresInagrouper.php # Module: search_procedures_inagrouper
+│   ├── SearchDiagnosis.php    # Module: search_diagnosis
+│   └── SearchProcedures.php   # Module: search_procedures
+├── public/
+│   ├── index.php           # Landing page with module grid
+│   ├── catalog.php         # Full catalog with sidebar and form
+│   └── assets.php          # Shared CSS, JS, icons, and helper functions
+└── screenshoot/
+    ├── screenshoot_1.png   # Dashboard view screenshot
+    ├── screenshoot_2.png   # Form submission screenshot
+    └── screenshoot_3.png   # Response display screenshot
 ```
 
 ## Setup
@@ -65,18 +75,36 @@ A PHP client for interacting with the E-Klaim API for BPJS Kesehatan claims. Com
 ## Usage
 
 ### Web UI
-Access the API via:
+
+There are two UI pages available:
+
+#### Landing Page (`index.php`)
+Access via:
 ```
-http://localhost/catalog_eklaim/index.php
+http://localhost/catalog_eklaim/public/index.php
 ```
 
-The UI features:
+Features:
+- **Module Grid** - All 26 modules displayed in categorized cards
+- **Quick Access** - Click any module to go to the catalog page
+- **Welcome Message** - Brief introduction to the system
+
+#### Catalog Page (`catalog.php`)
+Access via:
+```
+http://localhost/catalog_eklaim/public/catalog.php
+```
+
+Features:
 - **Sidebar Navigation** - All 26 modules organized in 8 categories
 - **Dynamic Forms** - Fields change based on selected module
 - **Response Display** - JSON output with status code badges
 - **Required Field Indicators** - Red asterisks for mandatory fields
+- **Form Persistence** - Form values are preserved after submission
+- **Sticky Navigation** - Navigation bar stays visible when scrolling
 
 ### Using Modules Programmatically
+
 ```php
 require_once 'config/config.php';
 require_once 'helpers/encryption_helper.php';
@@ -157,11 +185,16 @@ $request = $module->getRequestData();
 | `search_diagnosis` | SearchDiagnosis | Search INACBG diagnosis codes |
 | `search_procedures` | SearchProcedures | Search INACBG procedure codes |
 
-## Demo Screenshot
+## Demo Screenshots
 
+### Dashboard View
 ![Screenshot 1](screenshoot/screenshoot_1.png)
 
+### Form Submission
 ![Screenshot 2](screenshoot/screenshoot_2.png)
+
+### Response Display
+![Screenshot 3](screenshoot/screenshoot_3.png)
 
 ## Security
 
@@ -172,5 +205,5 @@ $request = $module->getRequestData();
 ## API Reference
 
 For detailed API documentation, refer to:
-- `katalog_eklaim.txt` - Web Service 5.10.7 documentation
-- `Manual Web Service 5.10.7.pdf` - Full technical manual
+- `docs/Manual Web Service 5.10.7.txt` - Web Service 5.10.7 documentation
+- `docs/Manual Web Service 5.10.7.pdf` - Full technical manual
